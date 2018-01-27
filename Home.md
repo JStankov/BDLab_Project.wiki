@@ -15,9 +15,17 @@ When you have activated Kafka in the cloudera manager you can access the Kafka c
 
 The Zookeeper server should be started.
 
-Test topic is created by:
-kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
+A test topic is created by:
+kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test1
 (replication factor: how many servers; number of partitions: how many consumers)
+
+You can check your created topics with: 
+kafka-topics --list --zookeeper localhost:2181
+
+implementing the broker:
+kafka-console-producer --broker-list localhost:31 --topic test1
+(check the port of your host in the cloudera manager and subsribe to the right topic)
+
 
 ### Spark
 ### Static modelling
