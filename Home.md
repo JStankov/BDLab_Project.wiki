@@ -8,7 +8,10 @@ First things to do:
  - Kafka 3.0.0
 - On your VM install Anaconda 3-5.0.1 for Linux 64Bit and use conda to install jupyter
 ### Kafka
-When you have activated Kafka in the cloudera manager you can access the Kafka command line tools if you change the directory to: /usr/bin
+The environment variable has to be set to the JDK installation directory before using the command-line tools.
+export JAVA_HOME=/usr/java/jdk1.7.0_67-cloudera
+
+When you have activated Kafka in the cloudera manager you can access the Kafka command line tools if you change the directory to: /opt/cloudera/parcels/KAFKA/lib/kafka/bin/
 
 The Zookeeper server should be started.
 
