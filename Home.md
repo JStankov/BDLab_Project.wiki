@@ -14,6 +14,7 @@ The Zookeeper server should be started.
 
 Test topic is created by:
 kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
+(replication factor: how many servers; number of partitions: how many consumers)
 
 ### Spark
 ### Static modelling
