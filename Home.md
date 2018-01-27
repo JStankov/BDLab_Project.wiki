@@ -8,6 +8,12 @@ First things to do:
  - Kafka 3.0.0
 - On your VM install Anaconda 3-5.0.1 for Linux 64Bit and use conda to install jupyter
 ### Kafka
+When you have activated Kafka in the cloudera manager you can access the Kafka command line tools if you change the directory to: /usr/bin
+
+The Zookeeper server should be started.
+
+Test topic is created by:
+kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
 
 ### Spark
 ### Static modelling
