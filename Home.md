@@ -8,23 +8,31 @@ First things to do:
  - Kafka 3.0.0
 - On your VM install Anaconda 3-5.0.1 for Linux 64Bit and use conda to install jupyter
 ### Kafka
-The environment variable has to be set to the JDK installation directory before using the command-line tools.
+The following configurations and lines worked for me:
+
+The cloudera manager has to be started and Kafka and Zookeeper Service need to be on. In this case no server-start and -stop commands for zookeeper and kafka are needed. The rest of the configuration happens in the terminal.
+
+The environment variable has to be set to the JDK installation directory before using the command-line tools:
 export JAVA_HOME=/usr/java/jdk1.7.0_67-cloudera
 
-When you have activated Kafka in the cloudera manager you can access the Kafka command line tools if you change the directory to: /opt/cloudera/parcels/KAFKA/lib/kafka/bin/
-
-The Zookeeper server should be started.
+The Kafka command line tools are accessed if you change the directory to: 
+/opt/cloudera/parcels/KAFKA/lib/kafka/bin/
 
 A test topic is created by:
-kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test1
+kafka-topics --create --zookeeper cloudera.quickstart:2181 --replication-factor 1 --partitions 1 --topic test
 (replication factor: how many servers; number of partitions: how many consumers)
 
 You can check your created topics with: 
-kafka-topics --list --zookeeper localhost:2181
+kafka-topics --list --zookeeper cloudera.quickstart:2181
+A list with the topics you created is displayed
 
-implementing the broker:
-kafka-console-producer --broker-list localhost:31 --topic test1
+Implementing the broker:
+kafka-console-producer --broker-list cloudera.quickstart:9092 --topic test
 (check the port of your host in the cloudera manager and subsribe to the right topic)
+
+implementing the consumer:
+-Open a new terminal and change to the kafka/bin directory as described above
+-command: kafka-console-consumer --zookeeper quickstart.cloudera:2181 --topic test --from-beginning
 
 
 ### Spark
