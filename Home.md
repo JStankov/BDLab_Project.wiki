@@ -30,6 +30,9 @@ Implementing the broker:
 kafka-console-producer --broker-list cloudera.quickstart:9092 --topic test
 (check the port of your host in the cloudera manager and subsribe to the right topic)
 
+In order to attach a csv file to the topic use the following code instead of the first one + change the path to where your file is located:
+kafka-console-producer --broker-list quickstart.cloudera:9092 --topic test < /home/cloudera/Downloads/TEST2.csv
+
 implementing the consumer:
 -Open a new terminal and change to the kafka/bin directory as described above
 -command: kafka-console-consumer --zookeeper quickstart.cloudera:2181 --topic test --from-beginning
