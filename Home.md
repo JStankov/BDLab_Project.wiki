@@ -6,7 +6,7 @@ First things to do:
 - Download, distribute and activate:
  -- CDH 5.12
  -- 0.11.0 Kafka 3.0.0
-- On your VM install Anaconda 3-5.0.1 for Linux 64Bit and use conda to install jupyter
+- On your VM install Anaconda 2 for Linux 64Bit and use conda to install jupyter - set the Pyspark paths to the right directory
 ### Kafka
 The following configurations and lines worked for me:
 
@@ -39,6 +39,7 @@ implementing the consumer:
 
 
 ### Spark
+
 ### Static modelling
 - Python xxx
 - Libraries: pandas, sklearn, numpy, matplotlib.pyplot
